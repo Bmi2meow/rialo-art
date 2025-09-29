@@ -1,14 +1,24 @@
+# -*- coding: utf-8 -*-
+"""
+Rialo ASCII Art Animations
+--------------------------
+Fun ASCII animations for the Rialo project:
+- 🐶🐱 Dog & Cat playing with the Rialo ball
+- ✨ Blinking Rialo logo
+- ❤️ Heart animation
+"""
+
 import time
 import os
 from colorama import Fore, Style, init
 
-# Khởi tạo màu cho Windows
+# Initialize Colorama (for Windows too)
 init(autoreset=True)
 
-# Logo Rialo (dùng làm bóng)
+# Logo Rialo (used as the ball)
 BALL = Fore.YELLOW + "[ RIALO ⚪ ]" + Style.RESET_ALL
 
-# ASCII art chú chó
+# ASCII art: Dog
 DOG = r"""
    __
 o-''|\_____/)
@@ -17,18 +27,18 @@ o-''|\_____/)
     (_/ (_/ 
 """
 
-# ASCII art chú mèo
+# ASCII art: Cat
 CAT = r"""
  /\_/\  
 ( o.o ) 
  > ^ <  
 """
 
-# Hiệu ứng clear màn hình
+# Clear screen
 def clear():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system("cls" if os.name == "nt" else "clear")
 
-# Animation: Chó & mèo ném bóng
+# Animation: Dog & Cat play with Rialo ball
 def play_dog_cat():
     frames = [
         f"{DOG}\n     {BALL}\n{CAT}",
@@ -38,14 +48,14 @@ def play_dog_cat():
         while True:
             for frame in frames:
                 clear()
-                print(Fore.CYAN + "🐶 Dog & 🐱 Cat play with Rialo Ball!\n" + Style.RESET_ALL)
+                print(Fore.CYAN + "🐶 Dog & 🐱 Cat play with the Rialo Ball!\n" + Style.RESET_ALL)
                 print(frame)
                 time.sleep(0.6)
     except KeyboardInterrupt:
         clear()
-        print("Thoát animation Dog & Cat 🎬")
+        print("Exited Dog & Cat animation 🎬")
 
-# Animation: Logo nhấp nháy
+# Animation: Blinking Rialo logo
 def play_blink_logo():
     try:
         while True:
@@ -57,9 +67,9 @@ def play_blink_logo():
             time.sleep(0.5)
     except KeyboardInterrupt:
         clear()
-        print("Thoát animation Blink Logo 🎬")
+        print("Exited Blinking Logo animation 🎬")
 
-# Animation: Trái tim
+# Animation: Heart
 def play_heart():
     HEART = Fore.RED + r"""
      **     **
@@ -82,19 +92,19 @@ def play_heart():
             time.sleep(1)
     except KeyboardInterrupt:
         clear()
-        print("Thoát animation Heart 🎬")
+        print("Exited Heart animation 🎬")
 
-# Menu chính
+# Main menu
 def main_menu():
     while True:
         clear()
         print(Fore.CYAN + "=== Rialo ASCII Art Animations ===" + Style.RESET_ALL)
         print("1. 🐶🐱 Dog & Cat play with Rialo Ball")
-        print("2. ✨ Blink Rialo Logo")
+        print("2. ✨ Blinking Rialo Logo")
         print("3. ❤️ Heart Animation")
         print("0. ❌ Exit")
 
-        choice = input("\nChọn hiệu ứng (0-3): ")
+        choice = input("\nSelect an option (0-3): ").strip()
 
         if choice == "1":
             play_dog_cat()
@@ -106,7 +116,7 @@ def main_menu():
             print("Bye bye 👋")
             break
         else:
-            print("⚠️ Lựa chọn không hợp lệ!")
+            print("⚠️ Invalid choice! Please try again.")
             time.sleep(1)
 
 if __name__ == "__main__":
